@@ -43,7 +43,6 @@ scnw = paste(scnnum, "\\", sep = "")
 pdir = "/home/user/PBF_MSE/PBF_MSE/"
 
 #Specify the path of conditioned initial OM
-#sdir = "D:/Desiree/PBF_MSE/Condition/"
 sdir = paste0(pdir, "Condition/")
 
 #Specify vectors where to save output (output is from OM unless otherwise specified) for the future simulation years
@@ -69,8 +68,8 @@ SPR_em = 1:(length(asmt_t)*tasmt)
 Btot_em = 1:(length(asmt_t)*tasmt)
 C_em = 1:(length(asmt_t)*tasmt)
 
-#Create directory
-dir.create(paste0(pdir, hs, hcr))
+#Create directory for hcr and scenario
+#dir.create(paste0(pdir, hs, hcr))
 dir.create(paste0(pdir, hs, hcr, scn))
 
 #set working directory 

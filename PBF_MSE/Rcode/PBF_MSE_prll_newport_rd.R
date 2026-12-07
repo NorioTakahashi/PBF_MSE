@@ -18,13 +18,11 @@ library(tidyverse)
 
 #Specify path of parent directory
 pdir = "D:/Desiree/PBF_MSE/"
-#pdir = "C:/Users/desiree.tommasi/Documents/Bluefin/Github/s1720/PBF_MSE/"
 #set working directory to where all functions needed are stored
 setwd(paste(pdir,"Rcode/R_funs", sep = ""))
 
 #Specify the path of conditioned initial OM
 sdir = "D:/Desiree/PBF_MSE/Condition/"
-#sdir = "C:/Users/desiree.tommasi/Documents/Bluefin/Github/s1720/PBF_MSE/Condition/"
 
 #source all the functions
 file.sources = list.files()
@@ -33,9 +31,9 @@ sapply(file.sources,source,.GlobalEnv)
 #specify the frequency of assessments in years
 tasmt = 2
 
-#we are projecting 24 years into the future
-#we assume the assessment occurs every 3 years, so there are 10 assessment time steps 
-#below we specify when those happen in the 24 years time series as first management action really occurs three years into the simulation
+#we are projecting 44 years into the future
+#we assume the assessment occurs every 2 years, so there are 22 assessment time steps 
+#below we specify when those happen in the 22 years time series as first management action really occurs two years into the simulation
 asmt_t = seq(2, 45, by=tasmt)
 
 #import needed files
@@ -78,16 +76,15 @@ if(scnnum==400){
 }
 
 #read selectivity deviations
-#sdev= read.csv(paste(pdir,"sdev1720.csv", sep = ""))
-#sdev= read.csv(paste(pdir,"sdev1722.csv", sep = ""))
-#sdev= read.csv(paste(pdir,"sdev1522.csv", sep = ""))
 sdev= read.csv(paste0(pdir,"sdev1522",scnnum,".csv"))
 
 #Calculate the numbers of cores 
 no_cores = detectCores() - 92
 
-#Set the harvest strategy (i.e. the hcr shape)
-hsnum = 4
+#Set the harvest strategy (i.e. what impact is being used and that's the recruitment robustness test)
+#hsnum 3 is recruitment robustness set and EPO:WCPO 20:80, 
+#hsnum 4 is recruitment robustness set and EPO:WCPO 30:70
+hsnum = 3
 #Set the HCR
 hcrnum= 17
 
