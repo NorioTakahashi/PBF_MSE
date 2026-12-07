@@ -2,25 +2,31 @@
 
 library(r4ss)
 
-#specify the HCR that is being run
+#specify assessment frequency
+tasmt = 2
+
+#we are projecting 24 years into the future
+#we assume the assessment occurs every 3 years, so there are 10 assessment time steps 
+#below we specify when those happen in the 24 years time series as first management action really occurs three years into the simulation
+asmt_t = seq(2, 23, by=tasmt)
+
+#specify the harvest strategy that is being run
 hsnum = 1
 hs = paste(hsnum, "/", sep = "")
 
 #specify the HCRs that were run
-hcrnumv = c(1)
-
+hcrnumv = c(17)
+#for(hcrnumv in 9:10) { 
 #Specify the scenario being run
-snum = 1
+#snum = 21
+for(snum in c(6)) { 
+#for(snum in 9:10) { 
 scn = paste(snum, "/", sep ="")
 
 #Specify parent directories path 
-pdir = "/home/user/PBF_MSE/PBF_MSE/"
-#pdir= "D:/Desiree/PBF_MSE/"
+pdir= "I:/PBF_MSE/"
 #pdir = "C:/Users/desiree.tommasi/Documents/Bluefin/PBF_MSE/"
 #pdir = "C:/Users/FRDScientist/Documents/Desiree/MSE_2/MSE_ALB/"
-
-#specify # of itrations
-itrnum = 30
 
 for (j in 1:length(hcrnumv)){
   
@@ -31,7 +37,7 @@ for (j in 1:length(hcrnumv)){
   #Extract results from each iteration and add to the same matrix
   itrn =NA
   
-  for (itr in 1:itrnum){
+  for (itr in 1:100){
     #check what is in the working directory
     itr_d= paste(pdir, hs, hcr, scn, itr, sep = "")
     
@@ -45,8 +51,8 @@ for (j in 1:length(hcrnumv)){
   }
   
   itrn = itrn[-1]
-  ind = seq(1,(length(itrn)*23), by = 23)
-  smat = matrix(NaN, nrow = (length(itrn)*23), ncol = 49)
+  ind = seq(1,(length(itrn)*(length(asmt_t)*tasmt)-(tasmt-2)), by = (length(asmt_t)*tasmt)-(tasmt-2))
+  smat = matrix(NaN, nrow = (length(itrn)*(length(asmt_t)*tasmt)-(tasmt-2)), ncol = 49)
   smat = as.data.frame(smat)
   
   
@@ -54,10 +60,10 @@ for (j in 1:length(hcrnumv)){
     for (c in 1:48){
       #import simulation data fo reach iteration
       dat= read.table(paste(pdir,hs, hcr, scn, itrn[itr],"/outlist.txt", sep =""))
-      smat[ind[itr]:(ind[itr]+22), ] = dat
+      smat[ind[itr]:(ind[itr]+((length(asmt_t)*tasmt)-(tasmt-2)-1)), ] = dat
     }
     #add a column to specify the iteration
-    smat[ind[itr]:(ind[itr]+22), 49] = rep(itrn[itr], 23)
+    smat[ind[itr]:(ind[itr]+((length(asmt_t)*tasmt)-(tasmt-2)-1)), 49] = rep(itrn[itr], (length(asmt_t)*tasmt)-(tasmt-2))
   }
   
   names(smat) = c(names(dat),"itr")
@@ -65,4 +71,5 @@ for (j in 1:length(hcrnumv)){
   #save output to file
   write.table(smat, paste(pdir,hs,hcr, scn, "/outmat",hsnum,hcrnum,snum,".txt", sep =""))
   
+}
 }
